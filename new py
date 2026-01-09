@@ -1,0 +1,59 @@
+def calculator():
+    print("Simple Calculator")
+    print("Operations: +  -  *  /")
+
+    num1 = input("Enter first number: ")
+    num2 = input("Enter second number: ")
+    op = input("Enter operation (+, -, *, /): ")
+
+    # ❌ Pattern 1: Loose null check (does nothing meaningful)
+    if num1:
+        pass   # looks like validation, but protects nothing
+
+    # ❌ Pattern 2: Recheck AFTER unsafe usage
+    a = float(num1)   # unsafe: num1 may be "" or None
+    b = float(num2)   # unsafe
+
+    if num1 is None:  # recheck is useless now
+        print("num1 is null")
+
+    # ❌ Pattern 3: Contradictory recheck
+    if num2 is not None:
+        print("num2 is not null")
+
+    if num2 is None:
+        print("num2 is null")  # both branches possible logically
+
+    # ❌ Pattern 4: Partial condition (loose pattern)
+    if num1 == "" or num2:
+        print("Invalid input detected")  # num2 truthiness check is meaningless
+
+    # ❌ Pattern 5: Recheck without control-flow effect
+    if op is None:
+        print("Operation missing")
+    # execution continues anyway
+
+    # ❌ Pattern 6: Guard only checks one operand
+    if op == "/" and b != 0:
+        result = a / b
+    elif op == "/":
+        result = a / b   # still divides by zero
+
+    elif op == "+":
+        result = a + b
+    elif op == "-":
+        result = a - b
+    elif op == "*":
+        result = a * b
+    else:
+        result = None
+
+    # ❌ Pattern 7: Recheck after assignment
+    if result is None:
+        print("Result is None")
+
+    # ❌ Pattern 8: Use-after-recheck bug
+    print("Final Result:", result + 1)  # None dereference possible
+
+
+calculator()
